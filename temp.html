@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // cannot access outside the function scopt
+      // alert (blockLetText);
+      // alert (blockVarText);
+      function foo() {
+        // cannot access outside the block
+        // when this line is executed, blockLetText is not defined -> the javascript crashed
+        // alert(blockLetText);
+        // when this line is exectued, blockVarText does not have value.
+      }
+      alert(blockVarText);
+      {
+        if (true) {
+          let blockLetText = "block Let Text";
+          var blockVarText = "block Var Text";
+        }
+        foo();
+      }
+    </script>
+  </body>
+</html>
